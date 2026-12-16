@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oxide: every car we rebuild was found somewhere</title>
+  <meta name="description" content="Oxide buys dead classic cars by weight and rebuilds them by hand, one at a time. Follow every car from where it was found back to the workshop.">
+  <meta name="theme-color" content="#c8d7db">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-B_iHjXT0.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/common-DHXVDlfe.js">
+  <link rel="modulepreload" crossorigin href="./assets/map-bP3C8g-k.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-C3F0M5PT.css">
+</head>
+<body data-page="home">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-bar>
+  <a class="bar__logo" href="./index.html" aria-label="Oxide, back to the atlas">
+    <svg class="bar__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="var(--rust)"/><path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5" stroke="currentColor" stroke-width="2"/></svg>
+    <span class="bar__name">Oxide</span>
+  </a>
+  <nav class="bar__nav" aria-label="Main">
+    <a href="./index.html" aria-current="page">Atlas</a><a href="./builds.html">Builds</a><a href="./process.html">Process</a><a href="./workshop.html">Workshop</a><a href="./journal.html">Journal</a><a href="./visit.html">Visit</a>
+  </nav>
+  <div class="bar__end">
+    <a class="bar__btn" href="./commission.html">Commission</a>
+    <a class="bar__btn bar__btn--rust" href="./sell.html">Sell a wreck</a>
+  </div>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+    <span class="sr">Menu</span>
+    <span class="bar__burger" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+<div class="menu" id="menu" data-menu hidden>
+  <div class="menu__inner">
+    <nav class="menu__nav" aria-label="Menu">
+      <a href="./index.html" style="--i:0" aria-current="page"><span class="menu__n">01</span><span>Atlas</span></a><a href="./builds.html" style="--i:1"><span class="menu__n">02</span><span>Builds</span></a><a href="./process.html" style="--i:2"><span class="menu__n">03</span><span>Process</span></a><a href="./workshop.html" style="--i:3"><span class="menu__n">04</span><span>Workshop</span></a><a href="./journal.html" style="--i:4"><span class="menu__n">05</span><span>Journal</span></a><a href="./visit.html" style="--i:5"><span class="menu__n">06</span><span>Visit</span></a><a href="./sell.html" style="--i:6"><span class="menu__n">07</span><span>Sell a wreck</span></a><a href="./commission.html" style="--i:7"><span class="menu__n">08</span><span>Commission</span></a><a href="./credits.html" style="--i:8"><span class="menu__n">09</span><span>Credits</span></a>
+    </nav>
+    <div class="menu__foot">
+      <p class="mono">52.192° N, 1.708° W</p>
+      <p>Unit 4, Old Tannery Yard, England<br>Monday to Saturday, 7am to 6pm<br>Visits by appointment</p>
+    </div>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<main id="main">
+  <section class="atlas" data-atlas aria-label="Map of every car we have recovered">
+    <div class="atlas__stage">
+      <div class="atlas__map" data-map></div>
+      <div class="atlas__ui">
+        <div class="atlas__intro" data-intro>
+          <p class="tag">Unit 4, Old Tannery Yard, England</p>
+          <h1 class="h1">Every car we rebuild was found somewhere.</h1>
+          <div class="atlas__intro-row">
+            <span class="atlas__count"><i class="hm" aria-hidden="true"></i><span><b data-count>212</b> cars recovered since 2009</span></span>
+            <button class="btn btn--ink" type="button" data-start>Follow the routes home</button>
+          </div>
+        </div>
+        <div class="atlas__readout" aria-hidden="true">
+          <span class="mapchip" data-coord>50.000° N, 30.000° W</span>
+          <span class="scalebar" data-scale><i></i><span></span></span>
+        </div>
+        <div class="atlas__cards" data-cards>
+          <figure class="acard" data-found>
+            <div class="acard__img"></div>
+            <figcaption class="acard__cap"><b></b><span></span></figcaption>
+            <span class="acard__badge">As found</span>
+          </figure>
+          <figure class="acard acard--done" data-done>
+            <div class="acard__img"></div>
+            <figcaption class="acard__cap"><b></b><span></span></figcaption>
+            <span class="acard__badge">Rebuilt</span>
+          </figure>
+        </div>
+        <div class="atlas__panel" data-panel aria-live="polite">
+          <div class="ap__top"><span class="ap__no" data-p-no></span><span class="ap__count" data-p-count></span></div>
+          <h2 class="ap__model" data-p-model></h2>
+          <p class="ap__place" data-p-place></p>
+          <p class="ap__coord" data-p-coord></p>
+          <dl class="ap__legs">
+            <div><dt>Years dead</dt><dd data-p-dead></dd></div>
+            <div><dt>Miles home</dt><dd data-p-miles></dd></div>
+            <div><dt>Hours</dt><dd data-p-hours></dd></div>
+          </dl>
+          <div class="ap__ctl">
+            <button class="ibtn" type="button" data-prev aria-label="Previous car"></button>
+            <button class="ibtn" type="button" data-next aria-label="Next car"></button>
+            <a class="ap__open" data-p-link href="./builds.html">Open the build</a>
+          </div>
+          <div class="ap__rail" data-rail></div>
+        </div>
+        <div class="atlas__end" data-end>
+          <h2 class="h2">Twelve routes. One yard.</h2>
+          <p data-end-text>The last twelve cars travelled thousands of miles to reach Unit 4. Two hundred others made the same trip before them.</p>
+          <div class="row">
+            <a class="btn btn--ink" href="./builds.html">See every build</a>
+            <a class="btn" href="./sell.html">Add yours to the map</a>
+          </div>
+        </div>
+        <div class="atlas__skip"><a href="#overview">Skip the map</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="tag">Since 2009</p>
+        <h2 class="h2">We buy dead classic cars by weight and rebuild them by hand, one at a time.</h2>
+        <p class="lede">Barns, back fields, scrapyards, riverbanks. If a winch can reach it, we will collect it, pay at least its scrap price, and spend the next year bringing it back.</p>
+      </div>
+      <div class="nums rv" data-nums></div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv">
+        <div>
+          <h2 class="h2">From the field to the road</h2>
+          <p class="lede" style="margin-top:18px">Three recent cars, where we found them and what they became.</p>
+        </div>
+        <a class="btn" href="./builds.html">All twelve builds</a>
+      </div>
+      <div class="feat" data-feat></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv">
+        <div>
+          <h2 class="h2">Six stages, about 3,100 hours</h2>
+          <p class="lede" style="margin-top:18px">Every car follows the same route through the workshop, from the winch to the road test.</p>
+        </div>
+        <a class="btn" href="./process.html">The full process</a>
+      </div>
+      <div class="strip" data-strip></div>
+    </div>
+  </section>
+
+  <section class="sec sec--night">
+    <div class="wrap">
+      <div class="sec__head rv"><h2 class="h2">What sellers and owners say</h2></div>
+      <div class="voices" data-voices></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv">
+        <h2 class="h2">From the journal</h2>
+        <a class="btn" href="./journal.html">All entries</a>
+      </div>
+      <div class="jlist" data-journal></div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" style="padding-top:0">
+    <div class="wrap split">
+      <a href="./sell.html" class="rv">
+        <img src="./img/wreck_011-sm.webp" srcset="./img/wreck_011-sm.webp 720w, ./img/wreck_011.webp 1800w" sizes="(min-width: 760px) 50vw, 100vw" alt="An abandoned car slowly sinking into the ground" loading="lazy" decoding="async" width="1800" height="1200">
+        <div class="split__t">
+          <h2 class="h3">Got a car nobody wants?</h2>
+          <p>Tell us where it is. We pay at least scrap price and collect it at our own cost, from anywhere a winch can reach.</p>
+          <span class="split__go">Sell us a wreck</span>
+        </div>
+      </a>
+      <a href="./commission.html" class="rv" style="--d:.1s">
+        <img src="./img/done_034-sm.webp" srcset="./img/done_034-sm.webp 720w, ./img/done_034.webp 1800w" sizes="(min-width: 760px) 50vw, 100vw" alt="A rebuilt Alfa Romeo Giulietta Spider" loading="lazy" decoding="async" width="1800" height="1200">
+        <div class="split__t">
+          <h2 class="h3">Want a particular car?</h2>
+          <p>Name the model. We find a wreck to start from and rebuild it for you. The waiting list is about 14 months.</p>
+          <span class="split__go">Commission a car</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__top">
+    <p class="foot__big">Somewhere out there is a car nobody wants. Tell us where it is.</p>
+    <div class="foot__ctas">
+      <a class="btn btn--rust" href="./sell.html">Sell us a wreck</a>
+      <a class="btn btn--ghost-light" href="./commission.html">Commission a car</a>
+    </div>
+  </div>
+  <div class="foot__grid">
+    <div class="foot__col">
+      <h2 class="foot__h">The yard</h2>
+      <p>Unit 4, Old Tannery Yard<br>England</p>
+      <p class="mono foot__coord">52.192° N, 1.708° W</p>
+    </div>
+    <div class="foot__col">
+      <h2 class="foot__h">Hours</h2>
+      <p>Monday to Saturday<br>7am to 6pm</p>
+      <p>Visits by appointment</p>
+    </div>
+    <div class="foot__col">
+      <h2 class="foot__h">Site</h2>
+      <ul>
+        <li><a href="./index.html">Atlas</a></li>
+        <li><a href="./builds.html">Builds</a></li>
+        <li><a href="./process.html">Process</a></li>
+        <li><a href="./workshop.html">Workshop</a></li>
+        <li><a href="./journal.html">Journal</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <h2 class="foot__h">Talk to us</h2>
+      <ul>
+        <li><a href="./sell.html">Sell a wreck</a></li>
+        <li><a href="./commission.html">Commission a car</a></li>
+        <li><a href="./visit.html">Visit the yard</a></li>
+        <li><a href="./credits.html">Photo credits</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <p>Oxide buys dead classic cars by weight and rebuilds them by hand, one at a time. Since 2009.</p>
+    <p>Map data: Natural Earth, public domain. Photographs credited on the <a href="./credits.html">credits page</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
