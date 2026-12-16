@@ -11,11 +11,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="./img/found-sedan.webp" type="image/webp">
-  <script type="module" crossorigin src="./assets/index-Bb3X3Y9U.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CeUBssmF.css">
+  <script type="module" crossorigin src="./assets/index-DWPa_NBa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DpytJIco.css">
 </head>
-<body>
+<body class="loading">
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="dot"></span><span class="ring"><b id="cursorLabel"></b></span></div>
+
+<!-- Preloader: photos shuffle in a small frame, then the frame becomes the hero -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-frame" id="preFrame">
+    <img src="./img/found-sedan2.webp" alt="">
+    <img src="./img/engine.webp" alt="">
+    <img src="./img/bmw-remains.webp" alt="">
+    <img src="./img/sparks.webp" alt="">
+    <img src="./img/p356-found.webp" alt="">
+    <img src="./img/workshop.webp" alt="">
+    <img src="./img/found-sedan3.webp" alt="">
+    <img class="last" src="./img/found-sedan.webp" alt="">
+  </div>
+  <div class="pre-count"><span id="preCount">000</span><small>kg weighed in</small></div>
+</div>
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Oxide, back to top">Oxide</a>
@@ -35,6 +52,14 @@
         <defs><mask id="knockMask" maskUnits="userSpaceOnUse"><rect id="knockRect" fill="#fff"/><text id="knockText" fill="#000">OXIDE</text></mask></defs>
         <rect id="knockFill" mask="url(#knockMask)"/>
       </svg>
+      <div class="floaters" id="floaters" aria-hidden="true">
+        <img style="--x:8%;--y:14%;--w:1;--r:-6deg" src="./img/engine.webp" alt="">
+        <img style="--x:80%;--y:10%;--w:.8;--r:5deg" src="./img/found-sedan2.webp" alt="">
+        <img style="--x:88%;--y:60%;--w:1.1;--r:-3deg" src="./img/bmw-remains.webp" alt="">
+        <img style="--x:4%;--y:66%;--w:.75;--r:4deg" src="./img/p356-found.webp" alt="">
+        <img style="--x:60%;--y:80%;--w:.7;--r:-5deg" src="./img/sparks.webp" alt="">
+        <img style="--x:28%;--y:6%;--w:.65;--r:3deg" src="./img/found-sedan3.webp" alt="">
+      </div>
       <div class="hero-intro" id="heroIntro">
         <p>We buy dead classic cars by weight and rebuild them by hand, one at a time.</p>
         <span class="hint">Scroll</span>
@@ -48,13 +73,19 @@
 
   <!-- 2. Statement on red-oxide primer -->
   <section class="statement" data-bg="oxide" id="about">
-    <p class="lede split-lines">Every car we take on has been written off by someone. We weigh it, pay scrap price or better, and spend about three thousand hours bringing it back to the road.</p>
+    <p class="lede">Every car we take on <span class="pill" aria-hidden="true"><img src="./img/found-sedan2.webp" alt=""></span> has been written off by someone. We weigh it, <span class="pill" aria-hidden="true"><img src="./img/bmw-remains.webp" alt=""></span> pay scrap price or better, and spend about three thousand hours <span class="pill" aria-hidden="true"><img src="./img/sparks.webp" alt=""></span> bringing it back to the road. <span class="pill" aria-hidden="true"><img src="./img/packard.webp" alt=""></span></p>
     <dl class="figures">
       <div><dt>Cars rebuilt since 2009</dt><dd>212</dd></div>
       <div><dt>Hours on an average build</dt><dd>3,100</dd></div>
       <div><dt>Cars on the bench at once</dt><dd>1</dd></div>
     </dl>
   </section>
+
+  <!-- Moving type, speed follows the scroll -->
+  <div class="marquee" data-bg="oxide" aria-hidden="true">
+    <div class="mrow" data-dir="-1"><span>Recover</span><span>Strip</span><span>Rebuild</span><span>Return</span></div>
+    <div class="mrow outline" data-dir="1"><span>Barns</span><span>Fields</span><span>Scrapyards</span><span>Riverbanks</span></div>
+  </div>
 
   <!-- 3. The bench: pinned horizontal gallery, WebGL bend -->
   <section class="bench" data-bg="primer" id="bench">
@@ -73,13 +104,33 @@
     </div>
   </section>
 
+  <!-- 4. Parts: a scattered pile that sorts itself into a logged grid -->
+  <section class="parts" data-bg="primer" id="parts">
+    <div class="parts-pin">
+      <div class="parts-head">
+        <h2>4,812 parts. Every one logged.</h2>
+        <p>Each piece is photographed, numbered and bagged before anything is cleaned. Nothing goes back on the car without its tag.</p>
+      </div>
+      <ul class="parts-grid" id="partsGrid">
+        <li class="part" style="--fx:18%;--fy:43%;--z:5"><div class="crop"><img src="./img/packard.webp" alt="Headlamp" loading="lazy"></div><span class="pno">0117</span><span class="pname">Headlamp, nearside</span></li>
+        <li class="part" style="--fx:30%;--fy:50%;--z:3.2"><div class="crop"><img src="./img/packard.webp" alt="Radiator grille" loading="lazy"></div><span class="pno">0204</span><span class="pname">Radiator grille</span></li>
+        <li class="part" style="--fx:53%;--fy:44%;--z:2.2"><div class="crop"><img src="./img/wirewheel.webp" alt="Wire wheel hub" loading="lazy"></div><span class="pno">0338</span><span class="pname">Wire wheel, 72 spokes</span></li>
+        <li class="part" style="--fx:45%;--fy:60%;--z:2.4"><div class="crop"><img src="./img/engine.webp" alt="Engine block as found" loading="lazy"></div><span class="pno">0412</span><span class="pname">Engine block, as found</span></li>
+        <li class="part" style="--fx:42%;--fy:30%;--z:3.4"><div class="crop"><img src="./img/p356-done.webp" alt="Engine lid grille" loading="lazy"></div><span class="pno">0561</span><span class="pname">Engine lid grille</span></li>
+        <li class="part" style="--fx:19%;--fy:62%;--z:6"><div class="crop"><img src="./img/packard.webp" alt="Fog lamp" loading="lazy"></div><span class="pno">0623</span><span class="pname">Fog lamp, amber</span></li>
+        <li class="part" style="--fx:36%;--fy:46%;--z:3.2"><div class="crop"><img src="./img/maroon.webp" alt="Saloon grille" loading="lazy"></div><span class="pno">0788</span><span class="pname">Grille, saloon</span></li>
+        <li class="part" style="--fx:52%;--fy:55%;--z:3"><div class="crop"><img src="./img/found-sedan.webp" alt="Rusted front wing" loading="lazy"></div><span class="pno">0902</span><span class="pname">Front wing, rot</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- 4. Before / after -->
   <section class="compare" data-bg="primer">
     <div class="compare-copy">
       <h2>Same car, thirty-one years apart.</h2>
       <p>A Porsche 356 that spent three decades in long grass, and the same shape after 2,940 hours on our bench. Drag across to compare.</p>
     </div>
-    <div class="slider" id="slider" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <div class="slider" id="slider" data-cursor="Drag" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <img src="./img/p356-found.webp" alt="Porsche 356 abandoned in a field" loading="lazy">
       <div class="after"><img src="./img/p356-done.webp" alt="Restored Porsche 356" loading="lazy"></div>
       <span class="line"></span><span class="grip" aria-hidden="true"></span>
@@ -92,15 +143,15 @@
     <h2>Recent builds</h2>
     <ol class="index" id="index">
       <li>
-        <button class="row" aria-expanded="false"><span class="no">198</span><span class="name">1939 Packard 120</span><span class="where">Found in woodland</span><span class="hrs">3,420 h</span></button>
+        <button class="row" data-cursor="Open" aria-expanded="false"><span class="no">198</span><span class="name">1939 Packard 120</span><span class="where">Found in woodland</span><span class="hrs">3,420 h</span></button>
         <div class="panel"><div class="panel-in"><img src="./img/found-sedan2.webp" alt="The Packard as found" loading="lazy"><img src="./img/packard.webp" alt="The Packard as delivered" loading="lazy"><p>Pulled nose-down out of a wood after forty winters. The body is 61% original steel; the rest was shaped over wooden bucks to the factory pattern.</p></div></div>
       </li>
       <li>
-        <button class="row" aria-expanded="false"><span class="no">204</span><span class="name">Porsche 356</span><span class="where">Found in a field</span><span class="hrs">2,940 h</span></button>
+        <button class="row" data-cursor="Open" aria-expanded="false"><span class="no">204</span><span class="name">Porsche 356</span><span class="where">Found in a field</span><span class="hrs">2,940 h</span></button>
         <div class="panel"><div class="panel-in"><img src="./img/p356-found.webp" alt="The 356 as found" loading="lazy"><img src="./img/p356-done.webp" alt="The 356 as delivered" loading="lazy"><p>Thirty-one years standing in long grass with no engine. We kept 68% of the original body and rebuilt the rest.</p></div></div>
       </li>
       <li>
-        <button class="row" aria-expanded="false"><span class="no">211</span><span class="name">Jaguar saloon</span><span class="where">Found on a street</span><span class="hrs">3,050 h</span></button>
+        <button class="row" data-cursor="Open" aria-expanded="false"><span class="no">211</span><span class="name">Jaguar saloon</span><span class="where">Found on a street</span><span class="hrs">3,050 h</span></button>
         <div class="panel"><div class="panel-in"><img src="./img/bmw-remains.webp" alt="The remains as found" loading="lazy"><img src="./img/maroon.webp" alt="The Jaguar as delivered" loading="lazy"><p>Half a car, bought for its scrap weight. The engine was rebuilt from the crank up and the chassis straightened on the jig.</p></div></div>
       </li>
     </ol>
@@ -132,6 +183,6 @@
     <p class="credits" id="credits"></p>
   </div>
 </footer>
-
+
 </body>
 </html>
