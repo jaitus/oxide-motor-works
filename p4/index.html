@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0d0c" />
+  <link rel="icon" href="data:," />
+  <title>Oxide — Showroom</title>
+  <meta name="description" content="Oxide buys dead classic cars by weight and rebuilds them by hand, one car at a time." />
+  <script type="module" crossorigin src="./assets/index-Bab2jly2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D8nxjVY0.css">
+</head>
+<body>
+  <div id="app" class="is-loading">
+    <!-- index / contact sheet sits behind the stage -->
+    <section class="index" id="index" aria-label="Index of lots" hidden>
+      <div class="index-head">
+        <p class="display index-count" aria-label="212 cars rebuilt">212</p>
+        <div class="index-copy">
+          <p class="lbl">Cars rebuilt since 2009</p>
+          <p>Three are shown here. Each took close to 3,000 hours and around 4,800 logged parts.</p>
+        </div>
+      </div>
+      <div class="sheet" id="sheet"></div>
+      <div class="credits" id="credits"></div>
+    </section>
+
+    <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Restored cars. Drag to browse, press and hold to see a car as found."></div>
+
+    <header class="top" id="top">
+      <a class="mark" href="./" aria-label="Oxide, home">Oxide</a>
+      <p class="tagline">Dead cars, bought by weight. Rebuilt by hand.</p>
+      <nav class="nav">
+        <button class="link" id="btn-index" aria-expanded="false">Index</button>
+        <button class="link" id="btn-enquire">Enquire</button>
+      </nav>
+    </header>
+
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="lot">
+        <span class="lot-no">No.</span>
+        <span class="reels" id="reels" aria-hidden="true"></span>
+        <span class="sr" id="lot-sr"></span>
+      </div>
+      <div class="specs" id="specs"></div>
+      <div class="actions">
+        <button class="link arrow" id="btn-details">Details</button>
+        <p class="hint" id="hint"><span class="hint-ring" aria-hidden="true"></span><span class="hint-txt">Press and hold to see it as found</span></p>
+      </div>
+      <div class="track" aria-hidden="true">
+        <span class="track-line"><i id="track-a"></i><i id="track-b"></i></span>
+        <span class="track-count"><b id="count">01</b> / <span id="count-n">03</span></span>
+      </div>
+      <p class="vcredit" id="vcredit"></p>
+    </section>
+
+    <div class="ring" id="ring" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><circle class="ring-base" cx="32" cy="32" r="30"/><circle class="ring-fill" id="ring-fill" cx="32" cy="32" r="30" pathLength="1"/></svg>
+      <span class="ring-lbl" id="ring-lbl">Drag · hold</span>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="panel" id="panel" aria-label="Lot details" aria-hidden="true">
+      <div class="panel-in" id="panel-in"></div>
+    </aside>
+
+    <section class="enquire" id="enquire" aria-label="Enquire" aria-hidden="true">
+      <div class="enq-in">
+        <button class="link enq-close" id="enq-close">Close</button>
+        <div class="enq-modes" role="tablist" aria-label="Enquiry type">
+          <button class="enq-mode display is-on" role="tab" aria-selected="true" data-mode="commission">Commission</button>
+          <button class="enq-mode display" role="tab" aria-selected="false" data-mode="sell">Sell a wreck</button>
+        </div>
+        <form class="enq-form" id="enq-form" novalidate>
+          <p class="enq-lead" id="enq-lead">Tell us the car you want. We find a dead one and rebuild it for you.</p>
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span id="lbl-car">The car you want</span><input name="car" required /></label>
+          <label class="field"><span id="lbl-where">When you would like it</span><input name="where" /></label>
+          <label class="field"><span>Anything else</span><textarea name="note" rows="2"></textarea></label>
+          <p class="enq-err" id="enq-err" role="alert"></p>
+          <button class="link arrow enq-send" type="submit">Send enquiry</button>
+          <p class="enq-fine">This page sends nothing. Your note stays in this browser tab.</p>
+        </form>
+        <div class="enq-done" id="enq-done" hidden>
+          <p class="display">Noted.</p>
+          <p id="enq-done-txt"></p>
+          <button class="link arrow" id="enq-again">Back to the showroom</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="loader" id="loader">
+      <span class="mark">Oxide</span>
+      <div class="loader-mid">
+        <span class="loader-line"><i id="loader-bar"></i></span>
+        <span class="loader-count">Lot <b id="loader-n">00</b> of <span id="loader-total">03</span></span>
+      </div>
+    </div>
+    <noscript><p class="noscript">This showroom needs JavaScript.</p></noscript>
+  </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2307080a%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%228%22 fill=%22none%22 stroke=%22%23ffa24c%22 stroke-width=%223%22/%3E%3C/svg%3E" />
+    <title>Oxide — dead classics, rebuilt by hand</title>
+    <meta name="description" content="Oxide buys dead classic cars by weight and rebuilds them by hand, one at a time. 212 cars since 2009." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-iTgG50lG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DDnR0BUY.css">
+  </head>
+  <body class="is-loading">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fx-vignette" aria-hidden="true"></div>
+    <div class="fx-grain" aria-hidden="true"></div>
+    <div class="fx-scrim" aria-hidden="true"></div>
+
+    <header class="bar">
+      <a class="bar__mark" href="#top" aria-label="Oxide, back to the start">Oxide</a>
+      <a class="bar__link" href="#sell">Sell us your wreck</a>
+    </header>
+
+    <div class="progress" aria-hidden="true"><span class="progress__fill"></span></div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div class="opening" aria-hidden="true">
+      <h1 class="opening__word" aria-label="Oxide">
+        <span>O</span><span>X</span><span>I</span><span>D</span><span>E</span>
+      </h1>
+      <p class="opening__line">Dead classic cars, bought by weight and rebuilt by hand. One at a time.</p>
+      <p class="opening__hint">Scroll to walk the yard</p>
+    </div>
+
+    <div class="veil" aria-hidden="true"></div>
+
+    <main id="top">
+      <div id="track" class="track"></div>
+      <div id="static" class="static" hidden></div>
+
+      <section id="sell" class="sell" aria-labelledby="sell-title">
+        <div class="sell__inner">
+          <h2 id="sell-title" class="sell__title">Sell us your wreck.</h2>
+          <p class="sell__lede">Rust, rot, half missing. We buy by weight and collect it ourselves, wherever it sits.</p>
+
+          <form class="form" id="wreck-form" novalidate>
+            <label class="field">
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span>Phone or email</span>
+              <input name="contact" type="text" autocomplete="email" inputmode="email" required />
+            </label>
+            <label class="field">
+              <span>The car, as far as you know</span>
+              <input name="car" type="text" placeholder="e.g. 1950s saloon, maybe a Rover" required />
+            </label>
+            <fieldset class="field field--where">
+              <legend>Where it is now</legend>
+              <div class="where">
+                <label><input type="radio" name="where" value="barn or garage" checked /><span>Barn or garage</span></label>
+                <label><input type="radio" name="where" value="field or woods" /><span>Field or woods</span></label>
+                <label><input type="radio" name="where" value="scrapyard" /><span>Scrapyard</span></label>
+                <label><input type="radio" name="where" value="somewhere else" /><span>Somewhere else</span></label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Anything else (optional)</span>
+              <textarea name="notes" rows="3" placeholder="How long it has been there, what is left of it"></textarea>
+            </label>
+            <p class="form__error" role="alert" hidden>Fill in your name, a way to reach you, and the car.</p>
+            <button class="form__send" type="submit">Send details</button>
+          </form>
+
+          <div class="thanks" id="thanks" hidden tabindex="-1">
+            <h3 class="thanks__title"></h3>
+            <p class="thanks__text">This page is a preview, so nothing has been sent. On the live site this is where we would confirm a call back within two working days.</p>
+            <button class="thanks__again" type="button">Tell us about another one</button>
+          </div>
+        </div>
+
+        <footer class="foot">
+          <p>Oxide rebuilds dead classic cars by hand. 212 since 2009.</p>
+          <div class="credits">
+            <p>Photographs from Wikimedia Commons:</p>
+            <ul id="credits"></ul>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+  </body>
+</html>

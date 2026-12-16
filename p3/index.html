@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd000" />
+  <title>OXIDE / BODYSHOP — dead classics bought by weight, rebuilt by hand</title>
+  <meta name="description" content="Oxide buys dead classic cars by weight and rebuilds them by hand. One car at a time. 212 cars since 2009. Every part logged." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23ffd000%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 fill=%27none%27 stroke=%27%230c0c0b%27 stroke-width=%275%27/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="./img/packard.webp" media="(min-width: 760px)" />
+  <script type="module" crossorigin src="./assets/index-Jbu9vrQK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DExa9H_d.css">
+</head>
+<body>
+  <a class="skip" href="#db">Skip to parts database</a>
+
+  <header class="bar" id="bar">
+    <a class="bar-logo" href="#top" data-scroll aria-label="Oxide, top">OXIDE<span>/BODYSHOP</span></a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="#log" data-scroll><i>01</i>LOG</a>
+      <a href="#db" data-scroll><i>02</i>PARTS</a>
+      <a href="#hours" data-scroll><i>03</i>HOURS</a>
+      <a href="#intake" data-scroll><i>04</i>SELL</a>
+    </nav>
+    <div class="bar-sys" aria-hidden="true"><span class="led"></span><span id="clock">--:--:--</span></div>
+  </header>
+
+  <main>
+    <!-- 00 HERO -->
+    <section class="hero" id="top" aria-labelledby="kinA">
+      <div class="hero-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero-meta mono">
+        <span>OXIDE WORKSHOP OS 3.0</span>
+        <span class="hide-s">INTAKE → STRIP → REPAIR → FIT</span>
+        <span>EST. 2009</span>
+      </div>
+      <h1 class="kin" id="kinA" aria-label="Dead cars by the kilo. Rebuilt by hand."></h1>
+      <div class="ticker" id="ticker" aria-label="On the bench now">
+        <div class="ticker-tag mono">ON THE BENCH</div>
+        <div class="ticker-track mono"><div class="ticker-run" id="tickerRun"></div></div>
+      </div>
+      <div class="kin" id="kinB" aria-hidden="true"></div>
+      <div class="hero-foot">
+        <dl class="hero-stats">
+          <div><dt class="mono">CARS OUT</dt><dd>212</dd></div>
+          <div><dt class="mono">PARTS / CAR</dt><dd>4,800</dd></div>
+          <div><dt class="mono">HOURS / CAR</dt><dd>~3,000</dd></div>
+          <div><dt class="mono">AT A TIME</dt><dd>1</dd></div>
+        </dl>
+        <p class="hero-hint mono" aria-hidden="true"><span class="h-mouse">MOVE ACROSS THE TYPE</span><span class="h-touch">DRAG A FINGER ACROSS THE TYPE</span> ↯</p>
+      </div>
+    </section>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <!-- 01 RELEASE LOG -->
+    <section class="ledger" id="log" aria-labelledby="log-title">
+      <div class="sec-head">
+        <p class="sec-no mono">§01</p>
+        <h2 class="sec-title" id="log-title">RELEASE LOG</h2>
+        <p class="sec-lede">We buy classics nobody else will touch: from scrapyards, barns, fields and woods. Priced by the kilo. Then we take them down to the last bolt, log every part, and build them back. One car on the bench. Nothing leaves until it is right.</p>
+      </div>
+      <div class="ledger-table" role="table" aria-label="Recent releases">
+        <div class="lt-row lt-head mono" role="row">
+          <span role="columnheader">NO.</span><span role="columnheader">CAR</span><span role="columnheader">FOUND</span><span role="columnheader">HOURS</span><span role="columnheader">IN / OUT</span><span role="columnheader"></span>
+        </div>
+        <div id="ledgerRows"></div>
+      </div>
+    </section>
+
+    <!-- 02 PARTS DB -->
+    <section class="db" id="db" aria-labelledby="db-title">
+      <div class="sec-head">
+        <p class="sec-no mono">§02</p>
+        <h2 class="sec-title" id="db-title">PARTS<br class="br-s" /> DATABASE</h2>
+        <p class="sec-lede">Every part is photographed, numbered and timed, from the day it comes off the car to the day it goes back on. 120 records shown of <b>14,400</b> across three builds.</p>
+      </div>
+
+      <div class="db-console" id="dbConsole">
+        <div class="db-row">
+          <span class="db-lab mono">CAR</span>
+          <div class="chips" role="group" aria-label="Filter by car" data-group="car">
+            <button class="chip is-on" data-v="all" aria-pressed="true">ALL</button>
+            <button class="chip" data-v="198" aria-pressed="false">198<em> PACKARD</em></button>
+            <button class="chip" data-v="204" aria-pressed="false">204<em> 356</em></button>
+            <button class="chip" data-v="211" aria-pressed="false">211<em> JAGUAR</em></button>
+          </div>
+        </div>
+        <div class="db-row">
+          <span class="db-lab mono">STATUS</span>
+          <div class="chips" role="group" aria-label="Filter by status" data-group="status">
+            <button class="chip is-on" data-v="all" aria-pressed="true">ALL</button>
+            <button class="chip" data-v="found" aria-pressed="false"><i class="sw sw-found"></i>AS FOUND</button>
+            <button class="chip" data-v="stripped" aria-pressed="false"><i class="sw sw-stripped"></i>STRIPPED</button>
+            <button class="chip" data-v="repaired" aria-pressed="false"><i class="sw sw-repaired"></i>REPAIRED</button>
+            <button class="chip" data-v="fitted" aria-pressed="false"><i class="sw sw-fitted"></i>FITTED</button>
+          </div>
+        </div>
+        <div class="db-row">
+          <span class="db-lab mono">SORT</span>
+          <div class="chips" role="group" aria-label="Sort" data-group="sort">
+            <button class="chip is-on" data-v="pn" aria-pressed="true">PART NO. <b class="dir">↑</b></button>
+            <button class="chip" data-v="hours" aria-pressed="false">HOURS <b class="dir">↓</b></button>
+            <button class="chip chip-shake" data-v="shake" aria-pressed="false">SHAKE ⟳</button>
+          </div>
+        </div>
+        <div class="db-readout mono" aria-live="polite">
+          <span>SHOWING <b id="roCount">120</b>/120</span>
+          <span>Σ <b id="roHours">0</b> H</span>
+          <span class="hide-s">QUERY <b id="roQuery">car:* status:* sort:pn↑</b></span>
+        </div>
+      </div>
+
+      <div class="grid" id="grid" aria-label="Parts. Tap a part for its record."></div>
+      <p class="db-empty mono" id="dbEmpty" hidden>NO RECORDS. CLEAR A FILTER.</p>
+    </section>
+
+    <!-- 03 HOURS -->
+    <section class="hours" id="hours" aria-labelledby="hours-title">
+      <div class="hours-pin" id="hoursPin">
+        <div class="hours-top mono">
+          <span>§03 BUILD CLOCK</span>
+          <span id="hours-title">No.198 · PACKARD 120 · 1939</span>
+          <span class="hide-s">FOUND: WOODLAND</span>
+        </div>
+        <div class="hours-main">
+          <div class="hours-count">
+            <div class="hc-num" id="hcNum" aria-hidden="true"></div>
+            <div class="hc-unit">H</div>
+            <p class="sr-only">3,420 hours from intake to release.</p>
+          </div>
+          <figure class="hours-photo" id="hoursPhoto">
+            <div class="hp-frame" id="hpFrame"></div>
+            <figcaption class="mono"><span id="hpCap">INTAKE + SURVEY</span><span id="hpPhase">01/07</span></figcaption>
+          </figure>
+        </div>
+        <div class="hours-phase">
+          <span class="hp-label mono">PHASE</span>
+          <span class="hp-name" id="phaseName">INTAKE + SURVEY</span>
+        </div>
+        <div class="tl" id="timeline" aria-hidden="true">
+          <div class="tl-segs" id="tlSegs"></div>
+          <div class="tl-fill" id="tlFill"></div>
+          <div class="tl-head" id="tlHead"></div>
+          <div class="tl-ticks mono" id="tlTicks"></div>
+        </div>
+        <div class="hours-stats mono">
+          <div><span>PARTS LOGGED</span><b id="hsParts">0</b></div>
+          <div><span>COMPLETE</span><b id="hsPct">0%</b></div>
+          <div><span>WORKING DAYS</span><b id="hsDays">0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 MOSAIC -->
+    <section class="mosaic" id="mosaic" aria-labelledby="mosaic-title">
+      <div class="mosaic-pin" id="mosaicPin">
+        <div class="mosaic-head">
+          <p class="mono">§04 REASSEMBLY</p>
+          <h2 class="mosaic-title" id="mosaic-title"><span>4,800 PARTS.</span> <span>ONE CAR.</span></h2>
+        </div>
+        <div class="mosaic-stage" id="mosaicStage">
+          <div class="mosaic-box" id="mosaicBox" role="img" aria-label="1939 Packard 120, rebuilt: the parts grid assembles into the finished car."></div>
+          <div class="mosaic-cap mono" id="mosaicCap">
+            <span>No.198 PACKARD 120</span><span>3,420 H</span><span class="stamp">RELEASED</span>
+          </div>
+        </div>
+        <p class="mosaic-meter mono" aria-hidden="true">ASSEMBLY <b id="mzPct">0</b>%</p>
+      </div>
+    </section>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <!-- 05 INTAKE -->
+    <section class="intake" id="intake" aria-labelledby="intake-title">
+      <div class="sec-head">
+        <p class="sec-no mono">§05</p>
+        <h2 class="sec-title" id="intake-title">SELL US<br /> YOUR WRECK</h2>
+        <p class="sec-lede">Rust is fine. Seized is fine. Half a car is fine. Tell us what it is and where it sits. We pay by weight, collect it ourselves, and log it as part one.</p>
+      </div>
+
+      <form class="term" id="intakeForm" novalidate autocomplete="off">
+        <div class="term-head mono">
+          <span>WORK ORDER</span><span id="woNo">WO-26-0213</span><span id="woDate"></span>
+        </div>
+        <div class="term-body">
+          <label class="tf"><span class="tf-n mono">01</span><span class="tf-l mono">MAKE *</span><input name="make" type="text" required maxlength="40" placeholder="e.g. JAGUAR" /></label>
+          <label class="tf"><span class="tf-n mono">02</span><span class="tf-l mono">MODEL</span><input name="model" type="text" maxlength="40" placeholder="e.g. MK VIII" /></label>
+          <label class="tf"><span class="tf-n mono">03</span><span class="tf-l mono">YEAR</span><input name="year" type="text" inputmode="numeric" maxlength="4" placeholder="19__" /></label>
+          <fieldset class="tf tf-set">
+            <legend class="sr-only">Where it sits</legend>
+            <span class="tf-n mono">04</span><span class="tf-l mono">WHERE IT SITS</span>
+            <div class="tchips">
+              <label><input type="radio" name="where" value="SCRAPYARD" checked /><span>SCRAPYARD</span></label>
+              <label><input type="radio" name="where" value="BARN" /><span>BARN</span></label>
+              <label><input type="radio" name="where" value="FIELD" /><span>FIELD</span></label>
+              <label><input type="radio" name="where" value="WOODS" /><span>WOODS</span></label>
+              <label><input type="radio" name="where" value="GARAGE" /><span>GARAGE</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="tf tf-set">
+            <legend class="sr-only">Condition</legend>
+            <span class="tf-n mono">05</span><span class="tf-l mono">STATE</span>
+            <div class="tchips">
+              <label><input type="radio" name="state" value="ROLLS" /><span>ROLLS</span></label>
+              <label><input type="radio" name="state" value="SEIZED" checked /><span>SEIZED</span></label>
+              <label><input type="radio" name="state" value="SHELL ONLY" /><span>SHELL ONLY</span></label>
+              <label><input type="radio" name="state" value="HALF A CAR" /><span>HALF A CAR</span></label>
+            </div>
+          </fieldset>
+          <label class="tf"><span class="tf-n mono">06</span><span class="tf-l mono">EST. WEIGHT KG</span><input name="kg" type="text" inputmode="numeric" maxlength="5" placeholder="1200" /></label>
+          <div class="tf tf-calc mono" aria-live="polite"><span class="tf-n">→</span><span class="tf-l">SCRAP INDEX</span><output id="calc">— KG × €0.32 = —</output></div>
+          <label class="tf"><span class="tf-n mono">07</span><span class="tf-l mono">YOUR NAME</span><input name="name" type="text" maxlength="60" autocomplete="off" /></label>
+          <label class="tf"><span class="tf-n mono">08</span><span class="tf-l mono">PHONE / EMAIL *</span><input name="contact" type="text" required maxlength="80" autocomplete="off" /></label>
+          <label class="tf tf-area"><span class="tf-n mono">09</span><span class="tf-l mono">NOTES</span><textarea name="notes" rows="2" maxlength="400" placeholder="How long has it been there? Keys? Title?"></textarea></label>
+        </div>
+        <div class="term-foot">
+          <button type="submit" class="term-go">LOG INTAKE <span aria-hidden="true">▸</span></button>
+          <p class="mono term-note">Prototype. Submitting prints a work order on this screen only. Nothing is sent.</p>
+        </div>
+        <pre class="term-out mono" id="termOut" aria-live="polite"></pre>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-big" aria-hidden="true">OXIDE</div>
+    <div class="foot-cols mono">
+      <p>BOUGHT BY WEIGHT.<br />BUILT BY HAND.<br />ONE CAR AT A TIME.</p>
+      <p>212 RELEASED SINCE 2009<br />~4,800 PARTS LOGGED PER CAR<br />~3,000 HOURS PER CAR</p>
+      <p class="credits" id="credits"></p>
+    </div>
+  </footer>
+
+  <!-- PART RECORD -->
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dCode" hidden>
+    <div class="d-bg"></div>
+    <div class="d-scroll" id="dScroll">
+      <div class="d-top mono">
+        <span id="dCrumb">PARTS DB / RECORD</span>
+        <button class="d-close" id="dClose" type="button">CLOSE <span class="hide-s">[ESC]</span> ✕</button>
+      </div>
+      <div class="d-layout">
+        <div class="d-media-wrap">
+          <div class="d-media" id="dMedia"><div class="d-mark" id="dMark"><span class="mono" id="dMarkLab"></span></div></div>
+          <p class="d-src mono" id="dSrc"></p>
+        </div>
+        <div class="d-data">
+          <p class="d-k mono">PART NO.</p>
+          <h3 class="d-code" id="dCode"></h3>
+          <p class="d-name" id="dName"></p>
+          <div class="d-steps" id="dSteps"></div>
+          <dl class="d-dl mono" id="dDl"></dl>
+          <p class="d-k mono">LOG</p>
+          <ol class="d-log mono" id="dLog"></ol>
+          <div class="d-nav mono">
+            <button type="button" id="dPrev">◂ PREV</button>
+            <button type="button" id="dNext">NEXT ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
